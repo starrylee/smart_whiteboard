@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能协作白板</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="whiteboard-container">
+        <!-- 顶部工具栏 -->
+        <div class="toolbar">
+            <div class="tool-group">
+                <button id="pencil" class="tool-button active" title="自由画笔">✏️</button>
+                <button id="eraser" class="tool-button" title="橡皮擦">🧽</button>
+                <button id="shape-rect" class="tool-button" title="矩形">⬜</button>
+                <button id="shape-circle" class="tool-button" title="圆形">⭕</button>
+                <button id="shape-line" class="tool-button" title="直线">📏</button>
+                <button id="text" class="tool-button" title="文本">📝</button>
+                <button id="clear" class="tool-button" title="清空画布">🗑️</button>
+            </div>
+            
+            <div class="tool-group">
+                <label for="colorPicker" class="color-label">颜色</label>
+                <input type="color" id="colorPicker" value="#000000" class="color-picker">
+                
+                <label for="lineWidth" class="line-width-label">粗细</label>
+                <input type="range" id="lineWidth" min="1" max="20" value="3" class="line-width-slider">
+                <span id="lineWidthValue" class="line-width-value">3</span>
+            </div>
+        </div>
+        
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h3>在线用户</h3>
+                <div id="userList" class="user-list"></div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>操作历史</h3>
+                <div id="historyList" class="history-list"></div>
+            </div>
+        </div>
+        
+        <!-- 主画布区域 -->
+        <div class="canvas-container">
+            <canvas id="whiteboard"></canvas>
+            <!-- 文本输入区域 (默认隐藏) -->
+            <textarea id="textInput" class="text-input" style="display: none;"></textarea>
+        </div>
+    </div>
+    
+    <!-- 加载脚本 -->
+    <script src="utils.js"></script>
+    <script src="draw.js"></script>
+    <script src="collaboration.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
